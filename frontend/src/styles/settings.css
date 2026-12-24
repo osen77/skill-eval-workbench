@@ -1,0 +1,67 @@
+/* 设置、文档、运行记录与迭代页面基础样式。 */
+.settings-section { display: grid; grid-template-columns: 220px minmax(0,1fr); gap: 40px; border-top: 1px solid var(--border-color); padding: 29px 0; }
+.settings-label h2 { font-size: 16px; }
+.settings-label p { font-size: 13px; color: var(--quiet-text); margin-top: 9px; line-height: 1.8; }
+.field-note { font-size: 12px; color: var(--quiet-text); margin-top: 10px; line-height: 1.8; }
+.inline-fields { display: flex; gap: 10px; }
+.inline-fields > :first-child { flex: 1; }
+.form-stack .field:first-child { margin-top: 0; }
+.toggle-line { display: flex; align-items: flex-start; gap: 12px; padding-top: 20px; }
+.toggle-line small { display: block; color: var(--quiet-text); font-size: 12px; margin-top: 5px; }
+.integration-info > p:first-child, .integration-info > a { display: flex; gap: 9px; align-items: center; }
+.integration-info p { margin-bottom: 10px; font-size: 13px; }
+.integration-info a { text-decoration: underline; text-underline-offset: 4px; margin: 16px 0; font-size: 13px; }
+.document-section { margin-top: 35px; }
+.document-section > h2 { margin-bottom: 17px; font-size: 16px; }
+.document-section > h2 span { font-size: 13px; color: var(--quiet-text); font-weight: 400; margin-left: 6px; }
+.run-row { padding: 22px 0; border-top: 1px solid var(--border-color); }
+.run-row-heading { display: flex; align-items: center; gap: 12px; }
+.run-row-heading time { margin-left: auto; font-size: 12px; color: var(--quiet-text); }
+.run-row > p { margin-top: 8px; }
+.run-metadata { display: flex; gap: 19px; font-size: 12px; color: var(--quiet-text); flex-wrap: wrap; margin-top: 9px; }
+.run-links { display: flex; align-items: center; gap: 15px; margin-top: 12px; }
+.run-links a { display: flex; align-items: center; gap: 7px; font-size: 13px; min-height: 44px; }
+.run-links button { font-size: 13px; }
+.large-empty { padding: 45px 20px; background: var(--work-surface); text-align: center; border-radius: 9px; }
+.large-empty svg { margin: 0 auto 18px; color: var(--quiet-text); }
+.large-empty h3 { font-size: 16px; margin-bottom: 10px; }
+.large-empty p { color: var(--quiet-text); font-size: 14px; line-height: 1.9; }
+.inline-empty { display: flex; gap: 14px; align-items: center; padding: 20px 0; color: var(--quiet-text); }
+.proposal-card, .issue-card { padding: 22px 0; border-top: 1px solid var(--border-color); }
+.proposal-top { display: flex; gap: 15px; align-items: center; color: var(--quiet-text); font-size: 12px; }
+.proposal-top time { margin-left: auto; }
+.proposal-card h3, .issue-card h3 { margin: 14px 0 10px; font-size: 15px; white-space: pre-wrap; font-weight: 400; }
+.proposal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px; }
+.prewrap { white-space: pre-wrap; }
+.muted { color: var(--quiet-text); font-size: 14px; }
+.file-scope > div { max-height: 180px; overflow: auto; }
+.file-scope label { display: flex; align-items: flex-start; gap: 9px; padding: 7px 0; font-size: 12px; overflow-wrap: anywhere; }
+.upload-control { display: flex; align-items: center; gap: 8px; cursor: pointer; padding: 10px 0; font-size: 13px; }
+.upload-control input { width: 210px; font-size: 12px; }
+.attachment-name, .attachment-link { color: var(--quiet-text); font-size: 12px; display: block; padding: 7px 0; }
+.issue-card > button { margin-top: 10px; }
+@media (max-width: 1280px) {
+.settings-section { grid-template-columns: 180px minmax(0,1fr); gap: 24px; }
+}
+@media (max-width: 760px) {
+.settings-section { grid-template-columns: 1fr; gap: 17px; }
+.run-metadata { gap: 10px; }
+}
+.document-section { margin-top: 32px; }
+.quiet-settings { max-width: 960px; }
+.quiet-settings .settings-section { display: block; padding: 24px 0; border-bottom: 0; }
+.quiet-settings h2 { font-size: 16px; margin-bottom: 16px; }
+.settings-disclosure { padding: 22px 0; border-top: 1px solid var(--border-color); }
+.settings-disclosure summary { display: flex; gap: 16px; align-items: center; cursor: pointer; min-height: 44px; font-size: 14px; }
+.settings-disclosure summary::before { content: '›'; font-size: 20px; }
+.settings-disclosure[open] summary::before { content: '⌄'; }
+.settings-disclosure summary span { color: var(--text-secondary); margin-left: auto; }
+.settings-disclosure .form-stack { max-width: 560px; padding-top: 8px; }
+.disclosure-body { font-size: 14px; line-height: 1.7; overflow-wrap: anywhere; }
+.disclosure-body p { margin: 14px 0; }
+.proposal-card, .issue-card { border: 0; border-bottom: 1px solid var(--border-color); border-radius: 0; padding: 24px 0; background: transparent; }
+.proposal-card > h3, .issue-card > h3 { font-size: 16px; line-height: 1.7; font-weight: 500; white-space: pre-wrap; }
+@media (max-width: 760px) {
+.settings-disclosure summary { flex-wrap: wrap; gap: 8px; }
+.settings-disclosure summary span { margin-left: 0; }
+}

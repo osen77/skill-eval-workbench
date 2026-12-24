@@ -1,0 +1,89 @@
+@import "tailwindcss";
+@import "@protohub/ui/styles.css";
+@import "./workflow-pages.css";
+@import "./styles/shell.css";
+@import "./styles/settings.css";
+@import "./styles/lighttable.css";
+@import "./styles/compare.css";
+@import "./styles/versions.css";
+@import "./styles/native.css";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+:root {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  font-size: 14px; color: var(--text-primary); background: var(--background);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  --background: #fff; --foreground: #252831; --card: #fff; --popover: #fff;
+  --secondary: #f5f6f8; --accent: #eceef2; --border: #e5e7eb;
+  --primary: #272d38; --primary-foreground: #fff;
+  --text-secondary: #626875; --text-tertiary: #747b86;
+  --border-primary: #d6dae1; --border-hover: #aeb5c0; --ring: #6683a8;
+  --work-surface: #f0f2f5; --quiet-text: #626875;
+  --accent-soft: #e9eff6; --accent-ink: #45658b; --danger-ink: #b42318; --divider-soft: #eef0f3;
+  --nav-selected: #e6e9ef; --floating-surface: #fff; --floating-backdrop: none;
+  --floating-border: #dde1e7; --floating-radius: 12px;
+  --floating-shadow: 0 2px 6px #1823330a, 0 12px 32px #18233316;
+  --dialog-shadow: 0 0 0 1px #1823330a, 0 24px 72px #18233326;
+  --chrome-glass: rgba(255, 255, 255, 0.86);
+  --chrome-glass-border: rgba(24, 35, 51, 0.08);
+  --hud-bg: rgba(28, 32, 39, 0.78);
+  --hud-border: rgba(255, 255, 255, 0.14);
+  --hud-text: #f3f5f8;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --ease-native: cubic-bezier(0.22, 1, 0.36, 1);
+}
+[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #1e2127; --foreground: #eaedf2; --card: #242830; --popover: #272b34;
+  --secondary: #252931; --accent: #313742; --border: #333945;
+  --primary: #e0e7f1; --primary-foreground: #1e2127;
+  --text-secondary: #adb5c2; --text-tertiary: #8d96a5;
+  --border-primary: #3f4754; --border-hover: #606c80; --ring: #91afd3;
+  --work-surface: #15181d; --quiet-text: #adb5c2;
+  --accent-soft: #2a394c; --accent-ink: #9fc0e6; --danger-ink: #ff9b8f; --divider-soft: #2a2f39; --nav-selected: #343b47;
+  --floating-surface: #272b34; --floating-border: #3d4554;
+  --floating-shadow: 0 4px 10px #0004, 0 16px 40px #0006;
+  --dialog-shadow: 0 0 0 1px #ffffff0c, 0 24px 80px #0008;
+  --chrome-glass: rgba(30, 33, 39, 0.86);
+  --chrome-glass-border: rgba(255, 255, 255, 0.08);
+  --hud-bg: rgba(20, 23, 29, 0.86);
+  --hud-border: rgba(255, 255, 255, 0.14);
+  --hud-text: #f3f5f8;
+}
+* { box-sizing: border-box; }
+html {
+  overscroll-behavior: none;
+  -webkit-text-size-adjust: 100%;
+  touch-action: manipulation;
+}
+body {
+  margin: 0;
+  line-height: 1.6;
+  overscroll-behavior: none;
+  background: var(--background);
+  color: var(--text-primary);
+}
+button, input, textarea, select { font: inherit; }
+button, a, input, textarea, select { -webkit-tap-highlight-color: transparent; }
+button:not(:disabled), a { cursor: pointer; }
+button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+button:disabled { cursor: not-allowed; opacity: .42; }
+h1, h2, h3, p { margin: 0; }
+[data-slot="button"] { min-height: 44px; transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease, transform 120ms var(--ease-native); }
+[data-slot="button"]:active:not(:disabled) { transform: scale(0.98); }
+[data-slot="button"]:has(svg):not(:has(span)) { gap: 7px; }
+input:not([type="checkbox"]):not([type="file"]), textarea { width: 100%; min-height: 44px; font-size: 14px; }
+textarea { min-height: 96px; }
+.case-prompt { min-height: 160px; }
+button[role="combobox"] { min-height: 44px; }
+input[type="checkbox"] { width: 17px; height: 17px; accent-color: var(--text-primary); margin-top: 4px; }
+[data-slot="button"][aria-label], .icon-link { min-width: 44px; }
+
+/* 关键修复：iOS Safari 在输入框字号 < 16px 时会自动放大整个页面。移动端统一锁定 16px，彻底根治评论时页面缩放。 */
+@media (max-width: 760px), (pointer: coarse) {
+  input:not([type="checkbox"]):not([type="file"]), textarea, select {
+    font-size: 16px;
+  }
+}

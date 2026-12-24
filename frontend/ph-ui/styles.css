@@ -1,0 +1,173 @@
+/*
+ * @protohub/ui 样式契约：组件依赖的变量、Tailwind 主题键与工具类只在这里定义。
+ * 宿主用 Tailwind v4 编译，整份 @import 这个文件；暗色挂在 [data-theme="dark"]
+ * （.dark 是 ProtoHub 的兼容标记，同一套声明）。契约说明见 docs/internals/ph-ui.md。
+ */
+
+/* 组件源码在宿主项目之外，必须显式扫描，否则用到的工具类不会生成。 */
+@source "./src";
+
+@theme inline {
+  --radius-sm: calc(var(--radius) * .6);
+  --radius-md: calc(var(--radius) * .8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+  /* Button destructive：bg-destructive、hover:bg-destructive/90 */
+  --color-destructive: var(--destructive);
+}
+
+:root {
+  /* shadcn base-nova Neutral 基色：下面的语义变量从这里派生。 */
+  --radius: .625rem;
+  --background: oklch(1 0 0);
+  --foreground: oklch(.145 0 0);
+  --card: oklch(1 0 0);
+  --popover: oklch(1 0 0);
+  --primary: oklch(.205 0 0);
+  --primary-foreground: oklch(.985 0 0);
+  --secondary: oklch(.97 0 0);
+  --accent: oklch(.97 0 0);
+  --destructive: oklch(.577 .245 27.325);
+  --border: oklch(.922 0 0);
+  --ring: oklch(.708 0 0);
+
+  /* 表面与文字 */
+  --bg-secondary: var(--background);
+  --bg-primary: var(--card);
+  --bg-tertiary: var(--secondary);
+  --bg-error-light: color-mix(in oklch, var(--destructive) 10%, transparent);
+  --bg-hover: var(--accent);
+  --text-primary: var(--foreground);
+  --text-secondary: oklch(.556 0 0);
+  --text-tertiary: oklch(.65 0 0);
+  --text-quaternary: oklch(.75 0 0);
+
+  /* 描边：hairline 桌面 0.5px、<=736px 为 1px（见下方 media） */
+  --border-width-hairline: 0.5px;
+  --border-color: var(--border);
+  --control-border-color: var(--border-color);
+  --border-primary: oklch(.88 0 0);
+  --border-hover: oklch(.78 0 0);
+
+  /* 强调、错误与焦点 */
+  --primary-color: var(--primary);
+  --accent-color: var(--primary);
+  --accent-hover: oklch(.28 0 0);
+  --accent-contrast: var(--primary-foreground);
+  --error-color: oklch(.577 .245 27.325);
+  --danger-color: var(--error-color);
+  --focus-ring: var(--ring);
+  --accent-14: color-mix(in oklch, var(--accent-color) 14%, transparent);
+  --accent-30: color-mix(in oklch, var(--accent-color) 30%, transparent);
+  --primary-10: color-mix(in oklch, var(--primary) 10%, transparent);
+  --primary-30: color-mix(in oklch, var(--primary) 30%, transparent);
+  --hover-bg: color-mix(in oklch, var(--foreground) 6%, transparent);
+
+  /* 动效与阴影 */
+  --ease-out-strong: cubic-bezier(.23, 1, .32, 1);
+  --dur-press: 160ms;
+  --dur-hover: 200ms;
+  --shadow: var(--shadow-sm);
+  --shadow-sm: 0 1px 2px oklch(0 0 0 / 4%);
+
+  /* 小型浮层材质（floating-material） */
+  --floating-surface: color-mix(in oklch, var(--popover) 82%, transparent);
+  --floating-backdrop: blur(24px) saturate(1.8);
+  --floating-border: oklch(0 0 0 / 9%);
+  --floating-radius: 12px;
+  --floating-item-radius: var(--radius-md);
+  --floating-shadow: 0 1px 3px oklch(0 0 0 / 6%), 0 12px 32px oklch(0 0 0 / 12%);
+
+  /* 浮层层级（数值表见 src/overlay.ts） */
+  --z-dropdown: 1000;
+  --z-modal: 2000;
+  --z-notification: 20000;
+}
+
+@media (min-width: 737px) { :root { --z-modal: 15000; } }
+@media (max-width: 736px) { :root { --border-width-hairline: 1px; --control-border-color: var(--border-primary); } }
+
+[data-theme="dark"],
+.dark {
+  --background: oklch(.145 0 0);
+  --foreground: oklch(.985 0 0);
+  --card: oklch(.205 0 0);
+  --popover: oklch(.205 0 0);
+  --primary: oklch(.922 0 0);
+  --primary-foreground: oklch(.205 0 0);
+  --secondary: oklch(.269 0 0);
+  --accent: oklch(.269 0 0);
+  --destructive: oklch(.704 .191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --ring: oklch(.556 0 0);
+  --text-secondary: oklch(.708 0 0);
+  --text-tertiary: oklch(.62 0 0);
+  --text-quaternary: oklch(.5 0 0);
+  --border-primary: oklch(.3 0 0);
+  --border-hover: oklch(.42 0 0);
+  --accent-hover: oklch(.86 0 0);
+  --bg-error-light: color-mix(in oklch, var(--destructive) 18%, transparent);
+  --floating-surface: oklch(.24 0 0 / 82%);
+  --floating-border: oklch(1 0 0 / 11%);
+  --floating-shadow: 0 1px 3px oklch(0 0 0 / 40%), 0 12px 32px oklch(0 0 0 / 50%);
+  --shadow-sm: 0 1px 2px oklch(0 0 0 / 30%);
+}
+
+/* 菜单、下拉、气泡等小型浮层的统一材质：半透明毛玻璃 + 发丝边 + 分层投影 */
+@utility floating-material {
+  border: var(--border-width-hairline) solid var(--floating-border);
+  border-radius: var(--floating-radius);
+  background: var(--floating-surface);
+  -webkit-backdrop-filter: var(--floating-backdrop);
+  backdrop-filter: var(--floating-backdrop);
+  box-shadow: var(--floating-shadow);
+}
+
+@utility border-hairline {
+  border-style: var(--tw-border-style, solid);
+  border-width: var(--border-width-hairline);
+}
+
+@utility border-t-hairline {
+  border-top-style: var(--tw-border-style, solid);
+  border-top-width: var(--border-width-hairline);
+}
+
+@utility border-r-hairline {
+  border-right-style: var(--tw-border-style, solid);
+  border-right-width: var(--border-width-hairline);
+}
+
+@utility border-b-hairline {
+  border-bottom-style: var(--tw-border-style, solid);
+  border-bottom-width: var(--border-width-hairline);
+}
+
+@utility border-l-hairline {
+  border-left-style: var(--tw-border-style, solid);
+  border-left-width: var(--border-width-hairline);
+}
+
+@layer components {
+  /* Unified overlay root: container is transparent to clicks, while all portaled children are interactive */
+  #ph-overlay-root {
+    pointer-events: none;
+  }
+  #ph-overlay-root > * {
+    pointer-events: auto;
+  }
+
+  /* Hide number input spin-buttons (Firefox, Webkit) */
+  .no-spin::-webkit-outer-spin-button,
+  .no-spin::-webkit-inner-spin-button {
+    -webkit-appearance: none !important;
+    margin: 0 !important;
+  }
+  .no-spin {
+    -moz-appearance: textfield !important;
+    appearance: textfield !important;
+  }
+}

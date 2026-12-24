@@ -1,0 +1,9 @@
+.data/
+node_modules/
+frontend/dist/
+artifacts/
+/skill-eval
+*.log
+judge-reports/
+.DS_Store
+__pycache__/
